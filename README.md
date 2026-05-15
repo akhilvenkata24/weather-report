@@ -1,79 +1,49 @@
-FILE MANAGEMENT SYSTEM
+# Weather Atlas
 
- OVERVIEW
-The File Management System is a web-based application developed as a project by B.Tech CSE students at VFSTR University. It is designed to allow users to securely upload, view, organize, and manage digital files in an efficient and user-friendly manner. This system helps streamline document handling processes and ensures centralized access to important files.
+This is a weather dashboard built with plain HTML, CSS, and Vanilla JavaScript.
 
-GitHub Repository: [notes_app](https://github.com/ujjwal-kriti/notes_app/tree/main)
+Features
+- Modern glassmorphism dashboard with responsive layout
+- Live weather, hourly forecast, 7-day outlook, and temperature trend
+- Air quality, sunrise/sunset, rain chance, and condition summaries
+- Search by city, geolocation, quick picks, and recent searches
+- Animated weather background, canvas icon, ripple effect, and theme toggle
+- Demo fallback if live weather requests fail
 
- OBJECTIVES
-- Provide a secure platform for storing and managing files.
-- Allow users to upload, view, and delete files easily.
-- Implement role-based access for enhanced security.
-- Enable efficient organization and retrieval of digital documents.
+Setup
+1. Serve the folder with a simple static server:
+```powershell
+cd "C:\Users\akhil\Documents\Desktop\Notes"
+python -m http.server 5500
+```
+2. Open `http://localhost:5500` in your browser.
 
- KEY FEATURES
-1. User Authentication
-   - Secure login system for registered users.  
-   - Role-based access control (admin/user).  
+Deploy on Render
+1. Push this folder to GitHub.
+2. In Render, create a new **Static Site**.
+3. Connect your repo and select the branch.
+4. Leave **Build Command** empty.
+5. Set **Publish Directory** to `.`.
+6. Create the site and wait for the deployment URL.
 
-2. File Upload & Management 
-   - Upload files with metadata (title, description, category).  
-   - View, download, and delete files.  
+If Render asks for a build command, use `echo "No build step needed"`.
+The app only needs `index.html`, `style.css`, and `script.js`.
 
-3. Search & Filter 
-   - Search for files using keywords or categories.  
-   - Filter by upload date, type, or user.
+Data Source
+- The app uses the Open-Meteo geocoding, weather, and air-quality APIs.
+- No API key is required.
+- If a live request fails, the app falls back to demo data so the UI still works.
 
-4. Activity Logging
-   - Logs user activities like upload, delete, and login for audit purposes.
+Controls
+- Search for a city and press Enter or click Search.
+- Use location to fetch weather from your browser location.
+- Refresh reloads the currently active coordinates.
+- Toggle `°C` / `°F` and switch themes with the top bar buttons.
 
-5. Responsive Interface
-   - Optimized UI for desktop and mobile views.
+Files
+- `index.html` — page structure
+- `style.css` — UI and responsive styling
+- `script.js` — data fetching, rendering, and animation logic
 
-TECHNOLOGIES USED
-- Frontend:HTML, CSS  
-- Backend:Node.js, Express.js  
-- Database: MongoDB  
-- Server: Node.js runtime environment
-
-PROJECT STRUCTURE
-- `/routes/` → Contains Express route handlers.  
-- `/controllers/` → Contains logic for handling requests.  
-- `/models/` → Mongoose models for MongoDB collections.  
-- `/public/` → Static frontend files (HTML, CSS).  
-- `server.js`→ Entry point for the Node.js application.
-
-DEPLOYMENT GUIDE  
-Prerequisites  
-- Node.js and npm installed  
-- MongoDB database (local or cloud like MongoDB Atlas)  
-- Code editor (e.g., VS Code)
-
-Setup Steps  
-1. Clone the Repository  
-   - `git clone https://github.com/ujjwal-kriti/notes_app.git`  
-   - Navigate to the project folder.
-
-2. Install Dependencies
-   - Run `npm install` to install all required packages.
-
-3. Configure Environment Variables
-   - Create a `.env` file and add MongoDB connection URI and other secrets.
-
-4. Start the Server  
-   - Run `npm run dev` or `node server.js`.  
-   - Open `http://localhost:3000` in your browser.
-
-5. Login and Use
-   - Use test credentials to log in and explore the app.
-
- FUTURE ENHANCEMENTS
-- Implement file versioning and history.  
-- Add drag-and-drop upload support.  
-- Integrate cloud storage services (e.g., Google Drive).  
-- Add notifications for shared files or expired access.
-
- AUTHORS
-Akhil - 231FA04087, Ramya - 231FA04258, Bhargavi - 231FA04336, Ujjwal Kriti - 231FA04G25  
-B.Tech CSE, VFSTR University
-
+License
+- MIT
